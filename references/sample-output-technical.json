@@ -1,0 +1,392 @@
+{
+  "schema_version": "1.0.0",
+  "review_id": "DEMO-TECH-20260828-001",
+  "generated_at": "2026-08-28T20:30:00+08:00",
+  "review_stage": null,
+  "branch": [
+    "TECHNICAL_DEVIATION"
+  ],
+  "project": {
+    "project_name": "某学校食堂食材配送项目（示例）",
+    "project_number": "DEMO-2026-002",
+    "lot_number": "第1包",
+    "purchaser": "某学校（示例）",
+    "bidder": "某配送企业（示例）"
+  },
+  "files": [
+    {
+      "file_id": "T01",
+      "name": "招标文件.pdf",
+      "role": "TENDER",
+      "file_type": "PDF",
+      "page_count": 150,
+      "parse_status": "READABLE",
+      "parse_method": "TEXT_AND_OCR",
+      "covered_pages": [
+        1,
+        2,
+        3,
+        42,
+        68,
+        150
+      ],
+      "notes": "示例数据，仅用于验证技术响应分支格式。"
+    },
+    {
+      "file_id": "B01",
+      "name": "投标文件.pdf",
+      "role": "BID",
+      "file_type": "PDF",
+      "page_count": 120,
+      "parse_status": "PARTIAL",
+      "parse_method": "TEXT_AND_OCR",
+      "covered_pages": [
+        1,
+        2,
+        3,
+        30,
+        40,
+        48,
+        75,
+        120
+      ],
+      "notes": "第75页检测报告参数为扫描件，清晰度较低。"
+    }
+  ],
+  "parsing_summary": {
+    "total_files": 2,
+    "readable_files": 1,
+    "partial_files": 1,
+    "unreadable_files": 0,
+    "coverage_complete": false,
+    "notes": "本文件为技术响应偏离检查分支的结构示例，不代表真实审查。"
+  },
+  "dashboard": [
+    {
+      "domain": "QUALIFICATION",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "技术响应分支不检查。"
+    },
+    {
+      "domain": "COMPLIANCE",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "技术响应分支不检查。"
+    },
+    {
+      "domain": "STAR_MANDATORY",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "技术响应分支不检查。"
+    },
+    {
+      "domain": "ATTACHMENT_FORMAT",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "技术响应分支不检查。"
+    },
+    {
+      "domain": "IMPORTANT_TABLES",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "技术响应分支不检查。"
+    },
+    {
+      "domain": "PAGE_REFERENCES",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "技术响应表内页码问题并入技术响应/偏离域。"
+    },
+    {
+      "domain": "CERTIFICATE_VALIDITY",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "技术响应分支不检查。"
+    },
+    {
+      "domain": "SIGNATURE_STAMP",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "技术响应分支不检查。"
+    },
+    {
+      "domain": "CROSS_FILE_CONSISTENCY",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "技术响应分支不检查。"
+    },
+    {
+      "domain": "VERSION_DIFF",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "仅终审执行。"
+    },
+    {
+      "domain": "TECHNICAL_RESPONSE",
+      "status": "FAIL",
+      "a_count": 1,
+      "b_count": 1,
+      "c_count": 0,
+      "manual_count": 1,
+      "note": "存在强制参数负偏离及页码定位问题。"
+    },
+    {
+      "domain": "SCORING",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "评分核查仅在用户明确要求时执行。"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "T-001",
+      "review_phase": "CROSS_STAGE",
+      "risk_level": "A",
+      "domain": "TECHNICAL_RESPONSE",
+      "title": "★强制参数“冷冻食品贮存温度 ≤ -18℃”负偏离，投标实际按 -15℃ 响应",
+      "requirement_id": "REQ-TECH-007",
+      "bid_location": {
+        "file_id": "B01",
+        "file_name": "投标文件.pdf",
+        "section": "技术响应表第4行",
+        "pdf_page": 30,
+        "printed_page": "26"
+      },
+      "current_content": "技术响应表标注“完全响应”，但技术方案正文第30页（印刷页26）写明“冷冻库设定温度为 -15℃”，未达到招标要求的 -18℃。",
+      "tender_basis": {
+        "location": {
+          "file_id": "T01",
+          "file_name": "招标文件.pdf",
+          "section": "采购需求·冷链技术要求",
+          "pdf_page": 42,
+          "printed_page": "39"
+        },
+        "exact_text": "冷冻食品贮存温度不得高于 -18℃，★为必须响应项，未响应或负偏离按否决处理。",
+        "context": "示例引文，仅用于格式测试。"
+      },
+      "difference": "响应结论为完全响应，实际正文为 -15℃，构成负偏离。",
+      "may_cause_rejection": true,
+      "rejection_rationale": "招标文件明确 ★ 项负偏离按否决处理。",
+      "corrective_action": "将冷冻库设定温度调整为不高于 -18℃，并在技术响应表及正文中同步修改，重新提交冷链温控方案与监测记录。",
+      "confidence": "HIGH",
+      "review_status": "OPEN",
+      "related_locations": [
+        {
+          "file_id": "B01",
+          "file_name": "投标文件.pdf",
+          "section": "冷链温控方案",
+          "pdf_page": 30,
+          "printed_page": "26"
+        }
+      ]
+    },
+    {
+      "finding_id": "T-002",
+      "review_phase": "CROSS_STAGE",
+      "risk_level": "B",
+      "domain": "TECHNICAL_RESPONSE",
+      "title": "技术响应表第5行页码指向目录，检测报告实际位于 PDF 第48页",
+      "requirement_id": "REQ-TECH-009",
+      "bid_location": {
+        "file_id": "B01",
+        "file_name": "投标文件.pdf",
+        "section": "技术响应表第5行",
+        "pdf_page": 30,
+        "printed_page": "26"
+      },
+      "current_content": "表中填写“响应文件第40页”，但第40页为目录；第三方检测报告实际位于 PDF 第48页（印刷页44）。",
+      "tender_basis": {
+        "location": {
+          "file_id": "T01",
+          "file_name": "招标文件.pdf",
+          "section": "技术响应表填写说明",
+          "pdf_page": 68,
+          "printed_page": "65"
+        },
+        "exact_text": "投标人应在技术响应表中填写证明材料所在页码。",
+        "context": "示例引文，仅用于格式测试。"
+      },
+      "difference": "填写页码指向目录，评审人员无法定位到检测报告。",
+      "may_cause_rejection": false,
+      "rejection_rationale": "当前未发现招标文件明确该页码错误必然废标，但影响技术参数核验。",
+      "corrective_action": "将该行页码改为印刷页44，并复核 PDF 第48页确为检测报告首页。",
+      "confidence": "HIGH",
+      "review_status": "OPEN",
+      "related_locations": []
+    }
+  ],
+  "manual_reviews": [
+    {
+      "item_id": "M-001",
+      "domain": "TECHNICAL_RESPONSE",
+      "title": "第75页检测报告“菌落总数”参数扫描模糊",
+      "reason": "扫描分辨率不足，无法可靠读取检验结论是否满足招标限值。",
+      "location": {
+        "file_id": "B01",
+        "file_name": "投标文件.pdf",
+        "section": "检测报告",
+        "pdf_page": 75,
+        "printed_page": "71"
+      },
+      "basis": {
+        "location": {
+          "file_id": "T01",
+          "file_name": "招标文件.pdf",
+          "section": "采购需求·卫生指标",
+          "pdf_page": 45,
+          "printed_page": "42"
+        },
+        "exact_text": "菌落总数不得超过 10^5 CFU/g。",
+        "context": null
+      },
+      "blocks_conclusion": true,
+      "recommended_action": "向投标人索取清晰检测报告原件或电子件核验该参数。",
+      "status": "OPEN"
+    }
+  ],
+  "tender_conflicts": [],
+  "limitations": [
+    {
+      "code": "DEMO_DATA",
+      "description": "本结果为技术响应分支模板与 Schema 测试数据。",
+      "impact": "不得用于真实投标决策。",
+      "recommended_action": "部署后使用真实招标文件和投标文件重新运行。"
+    }
+  ],
+  "summary": {
+    "a_count": 1,
+    "b_count": 1,
+    "c_count": 0,
+    "manual_count": 1,
+    "conflict_count": 0,
+    "open_finding_count": 2
+  },
+  "overall_status": "FAIL",
+  "can_enter_next_stage": false,
+  "conclusion_text": "存在 1 项 A 类强制参数负偏离、1 项 B 类页码定位问题及 1 项阻断性人工确认，需修改并核验后复审。",
+  "review_items": [
+    {
+      "item_id": "CHECK-T-001",
+      "domain": "TECHNICAL_RESPONSE",
+      "title": "★强制参数“冷冻食品贮存温度 ≤ -18℃”负偏离，投标实际按 -15℃ 响应",
+      "status": "NEEDS_FIX",
+      "tender_basis": {
+        "location": {
+          "file_id": "T01",
+          "file_name": "招标文件.pdf",
+          "section": "采购需求·冷链技术要求",
+          "pdf_page": 42,
+          "printed_page": "39"
+        },
+        "exact_text": "冷冻食品贮存温度不得高于 -18℃，★为必须响应项，未响应或负偏离按否决处理。",
+        "context": "示例引文，仅用于格式测试。"
+      },
+      "bid_locations": [
+        {
+          "file_id": "B01",
+          "file_name": "投标文件.pdf",
+          "section": "技术响应表第4行",
+          "pdf_page": 30,
+          "printed_page": "26"
+        },
+        {
+          "file_id": "B01",
+          "file_name": "投标文件.pdf",
+          "section": "冷链温控方案",
+          "pdf_page": 30,
+          "printed_page": "26"
+        }
+      ],
+      "observation": "技术响应表标注“完全响应”，但技术方案正文第30页（印刷页26）写明“冷冻库设定温度为 -15℃”，未达到招标要求的 -18℃。"
+    },
+    {
+      "item_id": "CHECK-T-002",
+      "domain": "TECHNICAL_RESPONSE",
+      "title": "技术响应表第5行页码指向目录，检测报告实际位于 PDF 第48页",
+      "status": "NEEDS_FIX",
+      "tender_basis": {
+        "location": {
+          "file_id": "T01",
+          "file_name": "招标文件.pdf",
+          "section": "技术响应表填写说明",
+          "pdf_page": 68,
+          "printed_page": "65"
+        },
+        "exact_text": "投标人应在技术响应表中填写证明材料所在页码。",
+        "context": "示例引文，仅用于格式测试。"
+      },
+      "bid_locations": [
+        {
+          "file_id": "B01",
+          "file_name": "投标文件.pdf",
+          "section": "技术响应表第5行",
+          "pdf_page": 30,
+          "printed_page": "26"
+        }
+      ],
+      "observation": "表中填写“响应文件第40页”，但第40页为目录；第三方检测报告实际位于 PDF 第48页（印刷页44）。"
+    },
+    {
+      "item_id": "CHECK-M-001",
+      "domain": "TECHNICAL_RESPONSE",
+      "title": "第75页检测报告“菌落总数”参数扫描模糊",
+      "status": "MANUAL_REVIEW",
+      "tender_basis": {
+        "location": {
+          "file_id": "T01",
+          "file_name": "招标文件.pdf",
+          "section": "采购需求·卫生指标",
+          "pdf_page": 45,
+          "printed_page": "42"
+        },
+        "exact_text": "菌落总数不得超过 10^5 CFU/g。",
+        "context": null
+      },
+      "bid_locations": [
+        {
+          "file_id": "B01",
+          "file_name": "投标文件.pdf",
+          "section": "检测报告",
+          "pdf_page": 75,
+          "printed_page": "71"
+        }
+      ],
+      "observation": "扫描分辨率不足，无法可靠读取检验结论是否满足招标限值。",
+      "blocks_conclusion": true
+    }
+  ]
+}

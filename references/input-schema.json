@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/review-bid-documents/input-schema.json",
+  "title": "投标文件审查工作流输入",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tender_files", "bid_files"],
+  "if": {
+    "anyOf": [
+      {"not": {"required": ["branch"]}},
+      {"required": ["branch"], "properties": {"branch": {"contains": {"const": "STANDARD"}}}}
+    ]
+  },
+  "then": {"required": ["review_stage"], "properties": {"review_stage": {"type": "string"}}},
+  "properties": {
+    "review_stage": {
+      "type": "string",
+      "enum": ["INITIAL", "SECONDARY", "FINAL", "COMPREHENSIVE", null]
+    },
+    "branch": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "default": ["STANDARD"],
+      "items": {"enum": ["STANDARD", "TECHNICAL_DEVIATION", "SCORING"]}
+    },
+    "tender_files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/fileInput"}
+    },
+    "bid_files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/fileInput"}
+    },
+    "confirmed_content_files": {
+      "type": "array",
+      "default": [],
+      "items": {"$ref": "#/$defs/fileInput"}
+    },
+    "project_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "project_name": {"type": ["string", "null"]},
+        "project_number": {"type": ["string", "null"]},
+        "lot_number": {"type": ["string", "null"]},
+        "purchaser": {"type": ["string", "null"]},
+        "bidder": {"type": ["string", "null"]}
+      }
+    },
+    "report_title": {
+      "type": "string",
+      "default": "投标文件审查报告"
+    },
+    "strict_mode": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "$defs": {
+    "fileInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "file_ref"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "file_ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Coze 文件变量、file_id、可下载 URL 或工作流内部文件引用"
+        },
+        "mime_type": {"type": ["string", "null"]},
+        "sha256": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

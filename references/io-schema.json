@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/review-bid-documents/io-schema.json",
+  "title": "投标文件审查结果",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "review_id",
+    "generated_at",
+    "review_stage",
+    "project",
+    "files",
+    "parsing_summary",
+    "dashboard",
+    "findings",
+    "manual_reviews",
+    "tender_conflicts",
+    "limitations",
+    "summary",
+    "overall_status",
+    "can_enter_next_stage"
+  ],
+  "if": {
+    "anyOf": [
+      {"not": {"required": ["branch"]}},
+      {"required": ["branch"], "properties": {"branch": {"contains": {"const": "STANDARD"}}}}
+    ]
+  },
+  "then": {"properties": {"review_stage": {"type": "string"}}},
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "review_id": {"type": "string", "minLength": 1},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "review_stage": {
+      "enum": ["INITIAL", "SECONDARY", "FINAL", "COMPREHENSIVE", null]
+    },
+    "branch": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"enum": ["STANDARD", "TECHNICAL_DEVIATION", "SCORING"]}
+    },
+    "project": {"$ref": "#/$defs/project"},
+    "files": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"$ref": "#/$defs/fileRecord"}
+    },
+    "parsing_summary": {"$ref": "#/$defs/parsingSummary"},
+    "dashboard": {
+      "type": "array",
+      "minItems": 10,
+      "items": {"$ref": "#/$defs/dashboardItem"}
+    },
+    "findings": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/finding"}
+    },
+    "review_items": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/reviewItem"}
+    },
+    "manual_reviews": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/manualReview"}
+    },
+    "tender_conflicts": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/tenderConflict"}
+    },
+    "limitations": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/limitation"}
+    },
+    "summary": {"$ref": "#/$defs/summary"},
+    "overall_status": {
+      "type": "string",
+      "enum": ["PASS", "FAIL", "MANUAL_REVIEW_REQUIRED"]
+    },
+    "can_enter_next_stage": {"type": ["boolean", "null"]},
+    "conclusion_text": {"type": ["string", "null"]}
+  },
+  "$defs": {
+    "nullableString": {"type": ["string", "null"]},
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_name", "project_number", "lot_number", "purchaser", "bidder"],
+      "properties": {
+        "project_name": {"$ref": "#/$defs/nullableString"},
+        "project_number": {"$ref": "#/$defs/nullableString"},
+        "lot_number": {"$ref": "#/$defs/nullableString"},
+        "purchaser": {"$ref": "#/$defs/nullableString"},
+        "bidder": {"$ref": "#/$defs/nullableString"}
+      }
+    },
+    "fileRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file_id", "name", "role", "file_type", "page_count", "parse_status", "parse_method", "covered_pages"],
+      "properties": {
+        "file_id": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "role": {"type": "string", "enum": ["TENDER", "BID", "CONFIRMED_CONTENT"]},
+        "file_type": {"type": "string", "enum": ["PDF", "DOCX", "DOC", "OTHER"]},
+        "page_count": {"type": ["integer", "null"], "minimum": 0},
+        "parse_status": {"type": "string", "enum": ["READABLE", "PARTIAL", "UNREADABLE"]},
+        "parse_method": {"type": "string", "enum": ["TEXT", "OCR", "TEXT_AND_OCR", "NONE"]},
+        "covered_pages": {
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1}
+        },
+        "notes": {"$ref": "#/$defs/nullableString"}
+      }
+    },
+    "parsingSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total_files", "readable_files", "partial_files", "unreadable_files", "coverage_complete"],
+      "properties": {
+        "total_files": {"type": "integer", "minimum": 0},
+        "readable_files": {"type": "integer", "minimum": 0},
+        "partial_files": {"type": "integer", "minimum": 0},
+        "unreadable_files": {"type": "integer", "minimum": 0},
+        "coverage_complete": {"type": "boolean"},
+        "notes": {"$ref": "#/$defs/nullableString"}
+      }
+    },
+    "dashboardItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain", "status", "a_count", "b_count", "c_count", "manual_count", "note"],
+      "properties": {
+        "domain": {
+          "type": "string",
+          "enum": [
+            "QUALIFICATION",
+            "COMPLIANCE",
+            "STAR_MANDATORY",
+            "ATTACHMENT_FORMAT",
+            "IMPORTANT_TABLES",
+            "PAGE_REFERENCES",
+            "CERTIFICATE_VALIDITY",
+            "SIGNATURE_STAMP",
+            "CROSS_FILE_CONSISTENCY",
+            "VERSION_DIFF",
+            "TECHNICAL_RESPONSE",
+            "SCORING"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PASS", "PASS_WITH_NOTES", "NEEDS_FIX", "FAIL", "MANUAL_REVIEW", "NOT_REVIEWED"]
+        },
+        "a_count": {"type": "integer", "minimum": 0},
+        "b_count": {"type": "integer", "minimum": 0},
+        "c_count": {"type": "integer", "minimum": 0},
+        "manual_count": {"type": "integer", "minimum": 0},
+        "note": {"type": ["string", "null"]}
+      }
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file_id", "file_name", "section", "pdf_page", "printed_page"],
+      "properties": {
+        "file_id": {"type": "string"},
+        "file_name": {"type": "string"},
+        "section": {"$ref": "#/$defs/nullableString"},
+        "pdf_page": {"type": ["integer", "null"], "minimum": 1},
+        "printed_page": {"type": ["string", "null"]}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["location", "exact_text"],
+      "properties": {
+        "location": {"$ref": "#/$defs/location"},
+        "exact_text": {"type": "string"},
+        "context": {"$ref": "#/$defs/nullableString"}
+      }
+    },
+    "reviewItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item_id", "domain", "title", "status", "tender_basis", "bid_locations", "observation"],
+      "properties": {
+        "item_id": {"type": "string", "minLength": 1},
+        "domain": {"type": "string"},
+        "title": {"type": "string", "minLength": 1},
+        "status": {"enum": ["PASS", "NEEDS_FIX", "MANUAL_REVIEW", "NOT_REVIEWED", "NOT_APPLICABLE"]},
+        "tender_basis": {"anyOf": [{"$ref": "#/$defs/evidence"}, {"type": "null"}]},
+        "bid_locations": {"type": "array", "items": {"$ref": "#/$defs/location"}},
+        "observation": {"type": "string", "minLength": 1},
+        "blocks_conclusion": {"type": "boolean", "default": true}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_id",
+        "review_phase",
+        "risk_level",
+        "domain",
+        "title",
+        "requirement_id",
+        "bid_location",
+        "current_content",
+        "tender_basis",
+        "difference",
+        "may_cause_rejection",
+        "rejection_rationale",
+        "corrective_action",
+        "confidence",
+        "review_status",
+        "related_locations"
+      ],
+      "properties": {
+        "finding_id": {"type": "string", "minLength": 1},
+        "review_phase": {"type": "string", "enum": ["INITIAL", "SECONDARY", "FINAL", "CROSS_STAGE"]},
+        "risk_level": {"type": "string", "enum": ["A", "B", "C"]},
+        "domain": {"type": "string"},
+        "title": {"type": "string", "minLength": 1},
+        "requirement_id": {"type": ["string", "null"]},
+        "bid_location": {"$ref": "#/$defs/location"},
+        "current_content": {"type": "string"},
+        "tender_basis": {"$ref": "#/$defs/evidence"},
+        "difference": {"type": "string"},
+        "may_cause_rejection": {"type": "boolean"},
+        "rejection_rationale": {"type": ["string", "null"]},
+        "corrective_action": {"type": "string"},
+        "confidence": {"type": "string", "enum": ["HIGH", "MEDIUM"]},
+        "review_status": {"type": "string", "enum": ["OPEN", "FIXED_PENDING_REVIEW", "CLOSED"]},
+        "related_locations": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/location"}
+        }
+      }
+    },
+    "manualReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item_id", "domain", "title", "reason", "location", "basis", "blocks_conclusion", "recommended_action", "status"],
+      "properties": {
+        "item_id": {"type": "string"},
+        "domain": {"type": "string"},
+        "title": {"type": "string"},
+        "reason": {"type": "string"},
+        "location": {"$ref": "#/$defs/location"},
+        "basis": {"anyOf": [{"$ref": "#/$defs/evidence"}, {"type": "null"}]},
+        "blocks_conclusion": {"type": "boolean"},
+        "recommended_action": {"type": "string"},
+        "status": {"type": "string", "enum": ["OPEN", "CONFIRMED", "CLOSED"]}
+      }
+    },
+    "tenderConflict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conflict_id", "topic", "evidences", "impact", "recommendation", "status"],
+      "properties": {
+        "conflict_id": {"type": "string"},
+        "topic": {"type": "string"},
+        "evidences": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"$ref": "#/$defs/evidence"}
+        },
+        "impact": {"type": "string"},
+        "recommendation": {"type": "string"},
+        "status": {"const": "MANUAL_REVIEW"},
+        "blocks_conclusion": {"type": "boolean", "default": true}
+      }
+    },
+    "limitation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "description", "impact", "recommended_action"],
+      "properties": {
+        "code": {"type": "string"},
+        "description": {"type": "string"},
+        "impact": {"type": "string"},
+        "recommended_action": {"type": "string"}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["a_count", "b_count", "c_count", "manual_count", "conflict_count", "open_finding_count"],
+      "properties": {
+        "a_count": {"type": "integer", "minimum": 0},
+        "b_count": {"type": "integer", "minimum": 0},
+        "c_count": {"type": "integer", "minimum": 0},
+        "manual_count": {"type": "integer", "minimum": 0},
+        "conflict_count": {"type": "integer", "minimum": 0},
+        "open_finding_count": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

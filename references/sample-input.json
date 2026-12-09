@@ -1,0 +1,32 @@
+{
+  "review_stage": "SECONDARY",
+  "tender_files": [
+    {
+      "name": "招标文件.pdf",
+      "file_ref": "coze-file-id-tender-001",
+      "mime_type": "application/pdf",
+      "sha256": null
+    }
+  ],
+  "bid_files": [
+    {
+      "name": "投标文件.pdf",
+      "file_ref": "coze-file-id-bid-001",
+      "mime_type": "application/pdf",
+      "sha256": null
+    }
+  ],
+  "confirmed_content_files": [],
+  "project_metadata": {
+    "project_name": null,
+    "project_number": null,
+    "lot_number": null,
+    "purchaser": null,
+    "bidder": null
+  },
+  "report_title": "投标文件审查报告",
+  "strict_mode": true,
+  "branch": [
+    "STANDARD"
+  ]
+}

@@ -1,0 +1,423 @@
+{
+  "schema_version": "1.0.0",
+  "review_id": "DEMO-20260819-001",
+  "generated_at": "2026-08-19T20:30:00+08:00",
+  "review_stage": "SECONDARY",
+  "branch": [
+    "STANDARD"
+  ],
+  "project": {
+    "project_name": "某服务采购项目（示例）",
+    "project_number": "DEMO-2026-001",
+    "lot_number": "第1包",
+    "purchaser": "某采购人（示例）",
+    "bidder": "某投标人（示例）"
+  },
+  "files": [
+    {
+      "file_id": "T01",
+      "name": "招标文件.pdf",
+      "role": "TENDER",
+      "file_type": "PDF",
+      "page_count": 120,
+      "parse_status": "READABLE",
+      "parse_method": "TEXT_AND_OCR",
+      "covered_pages": [
+        1,
+        2,
+        3,
+        18,
+        66,
+        120
+      ],
+      "notes": "示例数据，仅用于验证格式。"
+    },
+    {
+      "file_id": "B01",
+      "name": "投标文件.pdf",
+      "role": "BID",
+      "file_type": "PDF",
+      "page_count": 86,
+      "parse_status": "PARTIAL",
+      "parse_method": "TEXT_AND_OCR",
+      "covered_pages": [
+        1,
+        2,
+        3,
+        25,
+        31,
+        42,
+        86
+      ],
+      "notes": "第42页印章图像清晰度较低。"
+    }
+  ],
+  "parsing_summary": {
+    "total_files": 2,
+    "readable_files": 1,
+    "partial_files": 1,
+    "unreadable_files": 0,
+    "coverage_complete": false,
+    "notes": "本文件为结构和排版测试示例，不代表真实审查。"
+  },
+  "dashboard": [
+    {
+      "domain": "QUALIFICATION",
+      "status": "NEEDS_FIX",
+      "a_count": 0,
+      "b_count": 1,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "响应页码需修正。"
+    },
+    {
+      "domain": "COMPLIANCE",
+      "status": "PASS",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": null
+    },
+    {
+      "domain": "STAR_MANDATORY",
+      "status": "PASS",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": null
+    },
+    {
+      "domain": "ATTACHMENT_FORMAT",
+      "status": "PASS_WITH_NOTES",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 1,
+      "manual_count": 0,
+      "note": "存在一处一般排版建议。"
+    },
+    {
+      "domain": "IMPORTANT_TABLES",
+      "status": "NEEDS_FIX",
+      "a_count": 0,
+      "b_count": 1,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "资格性响应表页码错误。"
+    },
+    {
+      "domain": "PAGE_REFERENCES",
+      "status": "NEEDS_FIX",
+      "a_count": 0,
+      "b_count": 1,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "专家索引不能准确定位。"
+    },
+    {
+      "domain": "CERTIFICATE_VALIDITY",
+      "status": "PASS",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": null
+    },
+    {
+      "domain": "SIGNATURE_STAMP",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 1,
+      "note": "复审不检查实际签章；图像问题保留提示。"
+    },
+    {
+      "domain": "CROSS_FILE_CONSISTENCY",
+      "status": "PASS",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": null
+    },
+    {
+      "domain": "VERSION_DIFF",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "仅终审执行。"
+    },
+    {
+      "domain": "TECHNICAL_RESPONSE",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "标准审查不自动检查技术响应/偏离。"
+    },
+    {
+      "domain": "SCORING",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "标准审查不自动做评分核查。"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F-001",
+      "review_phase": "SECONDARY",
+      "risk_level": "B",
+      "domain": "PAGE_REFERENCES",
+      "title": "资格性响应表所填页码无法定位营业执照",
+      "requirement_id": "REQ-QUAL-003",
+      "bid_location": {
+        "file_id": "B01",
+        "file_name": "投标文件.pdf",
+        "section": "资格性响应表第3行",
+        "pdf_page": 20,
+        "printed_page": "16"
+      },
+      "current_content": "表中填写“响应文件第25页”，但该页为目录；营业执照实际位于 PDF 第31页（印刷页27）。",
+      "tender_basis": {
+        "location": {
+          "file_id": "T01",
+          "file_name": "招标文件.pdf",
+          "section": "资格性审查表",
+          "pdf_page": 18,
+          "printed_page": "15"
+        },
+        "exact_text": "投标人应在资格性响应表中填写证明材料所在页码。",
+        "context": "示例引文，仅用于格式测试。"
+      },
+      "difference": "填写页码指向目录，不能让专家定位到对应资格证明。",
+      "may_cause_rejection": false,
+      "rejection_rationale": "当前未发现招标文件明确规定该页码错误必然导致废标，但会影响资格材料检索。",
+      "corrective_action": "将该行响应文件页码改为印刷页27，并复核 PDF 第31页确为营业执照首页。",
+      "confidence": "HIGH",
+      "review_status": "OPEN",
+      "related_locations": [
+        {
+          "file_id": "B01",
+          "file_name": "投标文件.pdf",
+          "section": "营业执照首页",
+          "pdf_page": 31,
+          "printed_page": "27"
+        }
+      ]
+    },
+    {
+      "finding_id": "F-002",
+      "review_phase": "SECONDARY",
+      "risk_level": "C",
+      "domain": "ATTACHMENT_FORMAT",
+      "title": "报价表备注文字靠近单元格边框",
+      "requirement_id": null,
+      "bid_location": {
+        "file_id": "B01",
+        "file_name": "投标文件.pdf",
+        "section": "报价表备注",
+        "pdf_page": 12,
+        "printed_page": "8"
+      },
+      "current_content": "备注段落与右侧边框距离较小。",
+      "tender_basis": {
+        "location": {
+          "file_id": "T01",
+          "file_name": "招标文件.pdf",
+          "section": "报价表附件格式",
+          "pdf_page": 66,
+          "printed_page": "63"
+        },
+        "exact_text": "报价表附件格式。",
+        "context": "未见不得调整列宽的明确要求。"
+      },
+      "difference": "内容无实质差异，仅可读性一般。",
+      "may_cause_rejection": false,
+      "rejection_rationale": null,
+      "corrective_action": "适当增加单元格右侧内边距，不改动表名、字段、固定声明和落款。",
+      "confidence": "MEDIUM",
+      "review_status": "OPEN",
+      "related_locations": []
+    }
+  ],
+  "manual_reviews": [
+    {
+      "item_id": "M-001",
+      "domain": "SIGNATURE_STAMP",
+      "title": "第42页印章边缘图像不清",
+      "reason": "扫描分辨率不足，当前无法可靠判断印章边缘是否完整。",
+      "location": {
+        "file_id": "B01",
+        "file_name": "投标文件.pdf",
+        "section": "授权委托书",
+        "pdf_page": 42,
+        "printed_page": "38"
+      },
+      "basis": {
+        "location": {
+          "file_id": "T01",
+          "file_name": "招标文件.pdf",
+          "section": "授权委托书附件格式",
+          "pdf_page": 70,
+          "printed_page": "67"
+        },
+        "exact_text": "投标人（盖章）。",
+        "context": null
+      },
+      "blocks_conclusion": false,
+      "recommended_action": "终审时使用原始清晰文件或纸质件核验；复审阶段不据此判定漏章。",
+      "status": "OPEN"
+    }
+  ],
+  "tender_conflicts": [
+    {
+      "conflict_id": "C-001",
+      "topic": "服务期限表述不一致（示例）",
+      "evidences": [
+        {
+          "location": {
+            "file_id": "T01",
+            "file_name": "招标文件.pdf",
+            "section": "采购需求",
+            "pdf_page": 30,
+            "printed_page": "27"
+          },
+          "exact_text": "服务期限：一年。",
+          "context": null
+        },
+        {
+          "location": {
+            "file_id": "T01",
+            "file_name": "招标文件.pdf",
+            "section": "合同主要条款",
+            "pdf_page": 96,
+            "printed_page": "93"
+          },
+          "exact_text": "合同履行期限：自签订之日起12个月。",
+          "context": null
+        }
+      ],
+      "impact": "起算点表述不同，可能影响响应文本。",
+      "recommendation": "从严响应并尽可能同时满足；正式投标前向采购人确认起算点。",
+      "status": "MANUAL_REVIEW"
+    }
+  ],
+  "limitations": [
+    {
+      "code": "DEMO_DATA",
+      "description": "本结果为模板与 Schema 测试数据。",
+      "impact": "不得用于真实投标决策。",
+      "recommended_action": "部署后使用真实招标文件和投标文件重新运行。"
+    }
+  ],
+  "summary": {
+    "a_count": 0,
+    "b_count": 1,
+    "c_count": 1,
+    "manual_count": 1,
+    "conflict_count": 1,
+    "open_finding_count": 2
+  },
+  "overall_status": "FAIL",
+  "can_enter_next_stage": false,
+  "conclusion_text": "存在1项未关闭 B 类问题，应修改并复核后再进入下一阶段。",
+  "review_items": [
+    {
+      "item_id": "CHECK-F-001",
+      "domain": "PAGE_REFERENCES",
+      "title": "资格性响应表所填页码无法定位营业执照",
+      "status": "NEEDS_FIX",
+      "tender_basis": {
+        "location": {
+          "file_id": "T01",
+          "file_name": "招标文件.pdf",
+          "section": "资格性审查表",
+          "pdf_page": 18,
+          "printed_page": "15"
+        },
+        "exact_text": "投标人应在资格性响应表中填写证明材料所在页码。",
+        "context": "示例引文，仅用于格式测试。"
+      },
+      "bid_locations": [
+        {
+          "file_id": "B01",
+          "file_name": "投标文件.pdf",
+          "section": "资格性响应表第3行",
+          "pdf_page": 20,
+          "printed_page": "16"
+        },
+        {
+          "file_id": "B01",
+          "file_name": "投标文件.pdf",
+          "section": "营业执照首页",
+          "pdf_page": 31,
+          "printed_page": "27"
+        }
+      ],
+      "observation": "表中填写“响应文件第25页”，但该页为目录；营业执照实际位于 PDF 第31页（印刷页27）。"
+    },
+    {
+      "item_id": "CHECK-F-002",
+      "domain": "ATTACHMENT_FORMAT",
+      "title": "报价表备注文字靠近单元格边框",
+      "status": "PASS",
+      "tender_basis": {
+        "location": {
+          "file_id": "T01",
+          "file_name": "招标文件.pdf",
+          "section": "报价表附件格式",
+          "pdf_page": 66,
+          "printed_page": "63"
+        },
+        "exact_text": "报价表附件格式。",
+        "context": "未见不得调整列宽的明确要求。"
+      },
+      "bid_locations": [
+        {
+          "file_id": "B01",
+          "file_name": "投标文件.pdf",
+          "section": "报价表备注",
+          "pdf_page": 12,
+          "printed_page": "8"
+        }
+      ],
+      "observation": "备注段落与右侧边框距离较小。"
+    },
+    {
+      "item_id": "CHECK-M-001",
+      "domain": "SIGNATURE_STAMP",
+      "title": "第42页印章边缘图像不清",
+      "status": "MANUAL_REVIEW",
+      "tender_basis": {
+        "location": {
+          "file_id": "T01",
+          "file_name": "招标文件.pdf",
+          "section": "授权委托书附件格式",
+          "pdf_page": 70,
+          "printed_page": "67"
+        },
+        "exact_text": "投标人（盖章）。",
+        "context": null
+      },
+      "bid_locations": [
+        {
+          "file_id": "B01",
+          "file_name": "投标文件.pdf",
+          "section": "授权委托书",
+          "pdf_page": 42,
+          "printed_page": "38"
+        }
+      ],
+      "observation": "扫描分辨率不足，当前无法可靠判断印章边缘是否完整。",
+      "blocks_conclusion": false
+    }
+  ]
+}

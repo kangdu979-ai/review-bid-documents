@@ -1,0 +1,4 @@
+interface:
+  display_name: "投标文件审查"
+  short_description: "按初审、复审、终审或全面审查生成证据式投标检查报告"
+  default_prompt: "Use $review-bid-documents to review the uploaded tender and bid documents in the stage I specify."

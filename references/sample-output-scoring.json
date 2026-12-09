@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.0.0",
+  "review_id": "DEMO-SCORE-20260828-001",
+  "generated_at": "2026-08-28T20:45:00+08:00",
+  "review_stage": null,
+  "branch": [
+    "SCORING"
+  ],
+  "project": {
+    "project_name": "某学校食堂食材配送项目（示例）",
+    "project_number": "DEMO-2026-002",
+    "lot_number": "第1包",
+    "purchaser": "某学校（示例）",
+    "bidder": "某配送企业（示例）"
+  },
+  "files": [
+    {
+      "file_id": "T01",
+      "name": "招标文件.pdf",
+      "role": "TENDER",
+      "file_type": "PDF",
+      "page_count": 150,
+      "parse_status": "READABLE",
+      "parse_method": "TEXT_AND_OCR",
+      "covered_pages": [
+        1,
+        2,
+        3,
+        88,
+        96,
+        150
+      ],
+      "notes": "示例数据，仅用于验证评分核查分支格式。"
+    },
+    {
+      "file_id": "B01",
+      "name": "投标文件.pdf",
+      "role": "BID",
+      "file_type": "PDF",
+      "page_count": 120,
+      "parse_status": "PARTIAL",
+      "parse_method": "TEXT_AND_OCR",
+      "covered_pages": [
+        1,
+        2,
+        3,
+        55,
+        62,
+        88,
+        120
+      ],
+      "notes": "示例数据。"
+    }
+  ],
+  "parsing_summary": {
+    "total_files": 2,
+    "readable_files": 1,
+    "partial_files": 1,
+    "unreadable_files": 0,
+    "coverage_complete": false,
+    "notes": "本文件为评分核查分支的结构示例，不代表真实审查。"
+  },
+  "dashboard": [
+    {
+      "domain": "QUALIFICATION",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "评分核查分支不检查。"
+    },
+    {
+      "domain": "COMPLIANCE",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "评分核查分支不检查。"
+    },
+    {
+      "domain": "STAR_MANDATORY",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "评分核查分支不检查。"
+    },
+    {
+      "domain": "ATTACHMENT_FORMAT",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "评分核查分支不检查。"
+    },
+    {
+      "domain": "IMPORTANT_TABLES",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "评分核查分支不检查。"
+    },
+    {
+      "domain": "PAGE_REFERENCES",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "评分佐证页码问题并入评分核查域。"
+    },
+    {
+      "domain": "CERTIFICATE_VALIDITY",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "评分核查分支不检查。"
+    },
+    {
+      "domain": "SIGNATURE_STAMP",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "评分核查分支不检查。"
+    },
+    {
+      "domain": "CROSS_FILE_CONSISTENCY",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "评分核查分支不检查。"
+    },
+    {
+      "domain": "VERSION_DIFF",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "仅终审执行。"
+    },
+    {
+      "domain": "TECHNICAL_RESPONSE",
+      "status": "NOT_REVIEWED",
+      "a_count": 0,
+      "b_count": 0,
+      "c_count": 0,
+      "manual_count": 0,
+      "note": "技术响应分支仅在用户明确要求时执行。"
+    },
+    {
+      "domain": "SCORING",
+      "status": "NEEDS_FIX",
+      "a_count": 0,
+      "b_count": 1,
+      "c_count": 0,
+      "manual_count": 1,
+      "note": "存在评分佐证材料缺失及优化建议。"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "S-001",
+      "review_phase": "CROSS_STAGE",
+      "risk_level": "B",
+      "domain": "SCORING",
+      "title": "评分项“近三年同类供餐业绩”需 3 份合同，投标仅提供 1 份",
+      "requirement_id": "REQ-SCORE-003",
+      "bid_location": {
+        "file_id": "B01",
+        "file_name": "投标文件.pdf",
+        "section": "业绩证明材料",
+        "pdf_page": 62,
+        "printed_page": "58"
+      },
+      "current_content": "业绩部分仅提供 1 份同类供餐合同（2025年度），按评分标准仅能满足最低档次。",
+      "tender_basis": {
+        "location": {
+          "file_id": "T01",
+          "file_name": "招标文件.pdf",
+          "section": "评分办法·商务评分",
+          "pdf_page": 88,
+          "printed_page": "85"
+        },
+        "exact_text": "近三年同类供餐业绩：提供 3 份及以上合同得 10 分，2 份得 6 分，1 份得 2 分，未提供不得分。",
+        "context": "示例引文，仅用于格式测试。"
+      },
+      "difference": "评分要求 3 份合同才能获得满分档次，当前仅 1 份，存在明显丢分风险。",
+      "may_cause_rejection": false,
+      "rejection_rationale": "评分办法未规定业绩不足即废标，属响应不充分而非否决项。",
+      "corrective_action": "补充近三年内更多同类供餐合同复印件并编入页码索引；无更多业绩时在投标前确认能否以其他材料佐证。",
+      "confidence": "HIGH",
+      "review_status": "OPEN",
+      "related_locations": []
+    }
+  ],
+  "manual_reviews": [
+    {
+      "item_id": "M-SCORE-001",
+      "domain": "SCORING",
+      "title": "评分项“食品安全管理体系认证”证书复印件可读性差",
+      "reason": "认证证书复印扫描模糊，证书编号与发证日期难以辨认。",
+      "location": {
+        "file_id": "B01",
+        "file_name": "投标文件.pdf",
+        "section": "认证证书",
+        "pdf_page": 88,
+        "printed_page": "84"
+      },
+      "basis": {
+        "location": {
+          "file_id": "T01",
+          "file_name": "招标文件.pdf",
+          "section": "评分办法·商务评分",
+          "pdf_page": 90,
+          "printed_page": "87"
+        },
+        "exact_text": "具有有效期内的食品安全管理体系认证得 5 分。",
+        "context": null
+      },
+      "blocks_conclusion": false,
+      "recommended_action": "上传清晰证书并核对编号和有效期后，再确定此项能否计入评分。",
+      "status": "OPEN"
+    }
+  ],
+  "tender_conflicts": [],
+  "limitations": [
+    {
+      "code": "DEMO_DATA",
+      "description": "本结果为评分核查分支模板与 Schema 测试数据。",
+      "impact": "不得用于真实投标决策。",
+      "recommended_action": "部署后使用真实招标文件和投标文件重新运行。"
+    }
+  ],
+  "summary": {
+    "a_count": 0,
+    "b_count": 1,
+    "c_count": 0,
+    "manual_count": 1,
+    "conflict_count": 0,
+    "open_finding_count": 1
+  },
+  "overall_status": "FAIL",
+  "can_enter_next_stage": false,
+  "conclusion_text": "存在 1 项未关闭 B 类评分佐证材料缺失问题，建议补充材料后复核；另含 1 项 C 类优化建议。",
+  "review_items": [
+    {
+      "item_id": "CHECK-S-001",
+      "domain": "SCORING",
+      "title": "评分项“近三年同类供餐业绩”需 3 份合同，投标仅提供 1 份",
+      "status": "NEEDS_FIX",
+      "tender_basis": {
+        "location": {
+          "file_id": "T01",
+          "file_name": "招标文件.pdf",
+          "section": "评分办法·商务评分",
+          "pdf_page": 88,
+          "printed_page": "85"
+        },
+        "exact_text": "近三年同类供餐业绩：提供 3 份及以上合同得 10 分，2 份得 6 分，1 份得 2 分，未提供不得分。",
+        "context": "示例引文，仅用于格式测试。"
+      },
+      "bid_locations": [
+        {
+          "file_id": "B01",
+          "file_name": "投标文件.pdf",
+          "section": "业绩证明材料",
+          "pdf_page": 62,
+          "printed_page": "58"
+        }
+      ],
+      "observation": "业绩部分仅提供 1 份同类供餐合同（2025年度），按评分标准仅能满足最低档次。"
+    },
+    {
+      "item_id": "CHECK-M-SCORE-001",
+      "domain": "SCORING",
+      "title": "评分项“食品安全管理体系认证”证书复印件可读性差",
+      "status": "MANUAL_REVIEW",
+      "tender_basis": {
+        "location": {
+          "file_id": "T01",
+          "file_name": "招标文件.pdf",
+          "section": "评分办法·商务评分",
+          "pdf_page": 90,
+          "printed_page": "87"
+        },
+        "exact_text": "具有有效期内的食品安全管理体系认证得 5 分。",
+        "context": null
+      },
+      "bid_locations": [
+        {
+          "file_id": "B01",
+          "file_name": "投标文件.pdf",
+          "section": "认证证书",
+          "pdf_page": 88,
+          "printed_page": "84"
+        }
+      ],
+      "observation": "认证证书复印扫描模糊，证书编号与发证日期难以辨认。",
+      "blocks_conclusion": false
+    }
+  ]
+}
